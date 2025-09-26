@@ -1,4 +1,4 @@
-name: JT_DiskFull_Responder
+name: Handle Disk Full
 description: Respond to disk full events (demo)
 inventory: Prod
 project: Ops Project
