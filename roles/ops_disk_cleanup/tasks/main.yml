@@ -1,0 +1,14 @@
+---
+- name: Check disk usage
+  command: df -h {{ mount }}
+  register: df_out
+  changed_when: false
+
+- name: Parse usage percent (demo)
+  set_fact:
+    usage_pct: "{{ (df_out.stdout_lines | last).split()[-2] | regex_replace('%','') | int }}"
+
+- name: Fail if over threshold
+  fail:
+    msg: "Mount {{ mount }} at {{ usage_pct }}% exceeds {{ threshold }}%"
+  when: usage_pct | int >= threshold | int

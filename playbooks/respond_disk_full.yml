@@ -1,0 +1,9 @@
+---
+- name: Remediate disk full (demo)
+  hosts: "{{ host | default('all') }}"
+  gather_facts: false
+  vars:
+    threshold: "{{ threshold | default(90) }}"
+    mount: "{{ mount | default('/') }}"
+  roles:
+    - role: ops_disk_cleanup

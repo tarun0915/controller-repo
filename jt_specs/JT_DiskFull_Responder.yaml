@@ -1,0 +1,11 @@
+name: JT_DiskFull_Responder
+description: Respond to disk full events (demo)
+inventory: Prod
+project: Ops Project
+playbook: playbooks/respond_disk_full.yml
+credential: Prod SSH
+ask_variables_on_launch: true
+expected_extra_vars:
+  host: <hostname or group, default 'all'>
+  mount: "/"
+  threshold: 90
